@@ -113,7 +113,12 @@ if (!file.exists(deseq.filtered.file)) build_filtered_dds()
 
 
 # ---- PCA plot: Supp. Fig. 19A ---------------------------------
+# The stored object carries size factors estimated before the gene
+# filtering. For the PCA and the signature heatmaps they are
+# re-estimated on the filtered genes before the VST. The differential
+# expression fits further down use the stored size factors.
 dds <- readRDS(deseq.filtered.file)
+dds <- estimateSizeFactors(dds)
 dds <- vst(dds) # vst transform for PCA
 pcaData <- plotPCA(dds, intgroup = c("Rep", "Treatment", "Irradiation", "Condition"),
                    returnData = TRUE, ntop = 5000)
