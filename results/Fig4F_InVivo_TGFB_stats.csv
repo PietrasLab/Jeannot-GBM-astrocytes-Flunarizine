@@ -1,0 +1,4 @@
+"group1","group2","n1","n2","p_raw","p_adj","test"
+"Primary","Healthy",5,5,0.0952380952380952,0.142857142857143,"Exact two-sided Wilcoxon rank-sum on per-sample medians, BH-adjusted across the three comparisons"
+"Recurrent","Healthy",6,5,0.00865800865800866,0.025974025974026,"Exact two-sided Wilcoxon rank-sum on per-sample medians, BH-adjusted across the three comparisons"
+"Recurrent","Primary",6,5,0.428571428571429,0.428571428571429,"Exact two-sided Wilcoxon rank-sum on per-sample medians, BH-adjusted across the three comparisons"

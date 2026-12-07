@@ -9,17 +9,22 @@
 #   project's own RNA-seq are used as input, so the two lines of
 #   evidence remain independent.
 #
-#   Comparisons (both on per-sample medians, not per-cell):
-#     1) Astrocyte R vs Astrocyte TE/NT, paired within sample
-#     2) Astrocyte R across Healthy / Primary / Recurrent
+#   Figure produced (revision-2 manuscript numbering):
+#     Fig. 4F  Hallmark TGF-beta score in reactive astrocytes
+#              (Astrocyte R) across Healthy / Primary / Recurrent,
+#              on per-sample medians, not per-cell.
+#
+#   Also computed, as supporting tables only (not a figure in the
+#   paper): Astrocyte R vs Astrocyte TE/NT, paired within sample.
 #
 # External data source
 # --------------------
 #   Lindgren D, Rosberg R, Smolag KI, Johansson E, et al.
-#   "Processed single-cell and spatial transcriptomics Seurat
-#    objects for murine glioblastoma" (v1.0, 2025-12-13).
-#   Zenodo. https://doi.org/10.5281/zenodo.17922854
-#   Record: https://zenodo.org/records/17922854
+#   "Convergence of neoplastic and non-neoplastic astrocyte states
+#    on mesenchymal and injury-response programs during
+#    glioblastoma recurrence" (v1.1, 2026-07-26).
+#   Zenodo. https://doi.org/10.5281/zenodo.21607378
+#   Record: https://zenodo.org/records/21607378
 #   Licence: CC-BY-4.0
 #
 #   Required file: seurat_flex_filtered_v1.0.rds  (520 MB)
@@ -30,7 +35,8 @@
 #     (b) or point the FLEX_SEURAT_RDS environment variable at it.
 #
 # Usage:  Rscript scripts/external-data-figures.R
-# Outputs: results/ExtData_TGFB_*
+# Outputs: results/Fig4F_InVivo_TGFB_*  (the panel, its data and statistics)
+#          results/InVivo_TGFB_*        (supporting tables)
 # ================================================================
 
 suppressPackageStartupMessages({
@@ -39,13 +45,11 @@ suppressPackageStartupMessages({
   library(msigdbr)
   library(ggpubr)
   library(ggbeeswarm)
-  library(patchwork)
 })
 
-ZENODO_DOI    <- "10.5281/zenodo.17922854"
-ZENODO_URL    <- "https://zenodo.org/records/17922854"
+ZENODO_DOI    <- "10.5281/zenodo.21607378"
+ZENODO_URL    <- "https://zenodo.org/records/21607378"
 SEURAT_FILE   <- "seurat_flex_filtered_v1.0.rds"
-OUT_PREFIX    <- "ExtData_TGFB"
 
 # AddModuleScore draws its control gene sets with sample(). Seurat
 # seeds that internally (seed = 1), which is why the scores are
@@ -80,13 +84,16 @@ project_root <- if (nzchar(project_root)) normalizePath(path.expand(project_root
 out_dir      <- file.path(project_root, "results")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
-out_path <- function(...) file.path(out_dir, paste0(OUT_PREFIX, "_", ...))
+# Files that belong to a manuscript panel carry its figure number;
+# supporting tables do not.
+out_path <- function(...) file.path(out_dir, paste0("InVivo_TGFB_", ...))
+fig_path <- function(...) file.path(out_dir, paste0("Fig4F_InVivo_TGFB_", ...))
 
 # Save every figure as vector PDF (for the manuscript) and 300 dpi
 # PNG (for slides and quick review) from the same plot object.
 save_fig <- function(plot, stem, width, height) {
-  ggsave(out_path(stem, ".pdf"), plot, width = width, height = height)
-  ggsave(out_path(stem, ".png"), plot, width = width, height = height, dpi = 300)
+  ggsave(fig_path(stem, ".pdf"), plot, width = width, height = height)
+  ggsave(fig_path(stem, ".png"), plot, width = width, height = height, dpi = 300)
   invisible(NULL)
 }
 
@@ -210,9 +217,10 @@ sample_scores_acr <- sample_scores_group %>%
   select(sample_id, sample_type, n_cells, tgfb_score_median, tgfb_score_mean) %>%
   mutate(sample_type = factor(sample_type, levels = c("Healthy", "Primary", "Recurrent")))
 
-write.csv(sample_scores_acr, out_path("sample_scores_AstrocyteR.csv"), row.names = FALSE)
+write.csv(sample_scores_acr, fig_path("per_sample.csv"), row.names = FALSE)
 
-# ---- Stats 1: Astrocyte R vs TE/NT, paired within sample ------
+# ---- Supporting: Astrocyte R vs TE/NT, paired within sample ---
+# Not shown as a figure in the paper; exported as tables only.
 paired_group <- sample_scores_group %>%
   select(sample_id, astro_group, tgfb_score_median) %>%
   tidyr::pivot_wider(names_from = astro_group, values_from = tgfb_score_median) %>%
@@ -240,7 +248,7 @@ stats1 <- data.frame(
 )
 write.csv(stats1, out_path("stats_AstroR_vs_TENT.csv"), row.names = FALSE)
 
-# ---- Stats 2: Astrocyte R across disease stage ----------------
+# ---- Fig. 4F stats: Astrocyte R across disease stage ----------
 pairwise_stage <- pairwise.wilcox.test(
   x = sample_scores_acr$tgfb_score_median,
   g = sample_scores_acr$sample_type,
@@ -265,41 +273,15 @@ pw_df <- as.data.frame(as.table(pairwise_stage$p.value)) %>%
     group1 = as.character(group1),
     group2 = as.character(group2),
     p_raw  = map2_dbl(group1, group2, raw_p),
-    test   = "Exact Wilcoxon rank-sum on per-sample medians, BH-adjusted"
+    n1     = as.integer(table(sample_scores_acr$sample_type)[group1]),
+    n2     = as.integer(table(sample_scores_acr$sample_type)[group2]),
+    test   = "Exact two-sided Wilcoxon rank-sum on per-sample medians, BH-adjusted across the three comparisons"
   ) %>%
-  select(group1, group2, p_raw, p_adj, test)
+  select(group1, group2, n1, n2, p_raw, p_adj, test)
 
-write.csv(pw_df, out_path("stats_AstroR_stage_pairwise.csv"), row.names = FALSE)
+write.csv(pw_df, fig_path("stats.csv"), row.names = FALSE)
 
-# ---- Plot 1: Astrocyte R vs TE/NT -----------------------------
-paired_long <- paired_group %>%
-  pivot_longer(cols = c("Astrocyte TE/NT", "Astrocyte R"),
-               names_to = "astro_group", values_to = "score") %>%
-  mutate(astro_group = factor(astro_group, levels = c("Astrocyte TE/NT", "Astrocyte R")))
-
-p1 <- ggplot(sample_scores_group,
-             aes(x = astro_group, y = tgfb_score_median, fill = astro_group)) +
-  geom_boxplot(outlier.shape = NA, alpha = 0.75, width = 0.55) +
-  geom_line(data = paired_long,
-            aes(x = astro_group, y = score, group = sample_id),
-            inherit.aes = FALSE, color = "grey55", alpha = 0.5) +
-  geom_beeswarm(size = 2.2, cex = 2.2, color = "grey20") +
-  scale_fill_manual(values = c("Astrocyte TE/NT" = "#9ECAE1", "Astrocyte R" = "#EF3B2C")) +
-  labs(
-    title    = "In vivo TGF-beta hallmark score",
-    subtitle = "Astrocyte TE/NT vs Astrocyte R (per-sample medians)",
-    x = NULL,
-    y = "Hallmark TGF-beta module score",
-    caption  = sprintf("Exact paired Wilcoxon signed-rank, n = %d samples, p = %s",
-                       nrow(paired_group), format.pval(wt1$p.value, digits = 2))
-  ) +
-  theme_bw(base_size = 11) +
-  theme(legend.position = "none", plot.title = element_text(face = "bold"))
-
-# p1 and p2 are saved only as the combined panel below. To export a
-# half-panel on its own, call save_fig(p1, "AstroR_vs_TENT_boxplot", 5.8, 5).
-
-# ---- Plot 2: Astrocyte R across stages ------------------------
+# ---- Fig. 4F: Astrocyte R across stages -----------------------
 # Annotate with the BH-adjusted p values computed above. Letting
 # ggpubr's stat_compare_means() draw the brackets instead would
 # silently recompute UNCORRECTED p values, so the stars on the
@@ -346,15 +328,13 @@ p2 <- ggplot(sample_scores_acr,
     subtitle = "Per-sample medians across disease stages",
     x = NULL,
     y = "Hallmark TGF-beta module score",
-    caption  = "Exact Wilcoxon rank-sum on per-sample medians, Benjamini-Hochberg adjusted"
+    caption  = "Exact two-sided Wilcoxon rank-sum on per-sample medians, Benjamini-Hochberg adjusted"
   ) +
   theme_bw(base_size = 11) +
   theme(legend.position = "none", plot.title = element_text(face = "bold"))
 
 
-# ---- Combined panel -------------------------------------------
-p_combined <- p1 + p2 + plot_layout(ncol = 2)
-save_fig(p_combined, "invivo_combined_panel", width = 12, height = 5)
+save_fig(p2, "per_sample", width = 6, height = 5)
 
 # ---- Provenance and session info ------------------------------
 writeLines(
