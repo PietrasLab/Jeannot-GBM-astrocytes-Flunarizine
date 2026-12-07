@@ -1,10 +1,10 @@
 # ================================================================
-# Title: TGF-beta pathway and GSEA figures (manuscript revision)
+# Title: TGF-beta pathway and GSEA figures
 # Project: Jeannot et al., GBM astrocytes / Flunarizine
 # Description:
-#   Pathway-level analyses of this project's own RNA-seq, added
-#   during revision to complement the PROGENy analysis in
-#   scripts/rnaseq-figures.R (Fig. 4B and 4C).
+#   Pathway-level analyses of this project's own RNA-seq,
+#   complementing the PROGENy analysis in scripts/rnaseq-figures.R
+#   (Fig. 4B and 4C).
 #
 #   Figures produced, named by their number in the manuscript
 #   (revision 2 numbering):
@@ -24,10 +24,8 @@
 #
 # Statistics notes:
 #   - Gene-level significance is taken from DESeq2 (Rep-blocked,
-#     genome-wide FDR), NOT recomputed with ad hoc t-tests on
-#     transformed values. An unpaired t-test on VST values ignores
-#     the blocking and disagrees with the model: for TGFB1 it gives
-#     p = 0.15 ("ns") where DESeq2 gives padj = 0.0016.
+#     genome-wide FDR), not from a separate test on the plotted
+#     VST values, which would ignore the blocking.
 #   - Sample-level scores are compared with PAIRED t-tests blocked on
 #     replicate, BH-adjusted across the three contrasts shown.
 #     Wilcoxon is not usable here: with 4 pairs its smallest
@@ -107,8 +105,8 @@ message("Samples per condition:")
 print(table(cdata$Condition))
 
 # ---- DESeq2 contrasts -----------------------------------------
-# Each contrast is re-fitted on its own 8-sample subset, blocked on
-# replicate, exactly as in the original sandbox analysis.
+# Each contrast is fitted on its own 8-sample subset, blocked on
+# replicate.
 run_contrast <- function(conds, num, den) {
   d <- dds[, colData(dds)$Condition %in% conds]
   colData(d) <- droplevels(colData(d))
@@ -337,10 +335,8 @@ png(fig_path("SuppFig20A", "TGFB_pathway_heatmap.png"), width = 9, height = 13, 
 draw(ht); dev.off()
 
 # ---- GSEA -----------------------------------------------------
-# fgsea's multilevel algorithm (no nperm) - the nperm interface is
-# the deprecated fgseaSimple and floors p-values at the permutation
-# resolution. scripts/rnaseq-figures.R does not use fgsea, so this
-# does not conflict with the published analysis.
+# fgsea's multilevel algorithm (no nperm), which does not floor
+# p-values at a permutation resolution.
 fetch_msigdb <- function(collection, sub = NULL) {
   args <- names(formals(msigdbr::msigdbr))
   if ("collection" %in% args) {
@@ -395,8 +391,7 @@ pretty_pathway <- function(x, prefix) {
 }
 
 # ---- Supplementary Fig. 20B: Hallmark dotplot -----------------
-# All Hallmark pathways significant at FDR 5%. Single, stated rule -
-# the earlier version mixed collections with a keyword filter.
+# All Hallmark pathways significant at FDR 5%.
 dot_h <- gsea_h %>%
   filter(padj < 0.05) %>%
   mutate(pathway_label = pretty_pathway(pathway, "^HALLMARK_"))

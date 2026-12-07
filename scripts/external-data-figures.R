@@ -346,7 +346,6 @@ writeLines(
     paste0("File          : ", SEURAT_FILE),
     "Licence       : CC-BY-4.0",
     "",
-    paste0("Resolved local path at runtime: ", seurat_path),
     paste0("AddModuleScore seed: ", MODULE_SCORE_SEED),
     "",
     "--- sessionInfo() ---",

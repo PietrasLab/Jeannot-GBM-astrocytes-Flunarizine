@@ -5,7 +5,6 @@ DOI           : 10.5281/zenodo.21607378
 File          : seurat_flex_filtered_v1.0.rds
 Licence       : CC-BY-4.0
 
-Resolved local path at runtime: /Users/david/Developer/git-pietras-lab/Jeannot-GBM-astrocytes-Flunarizine/data/external/seurat_flex_filtered_v1.0.rds
 AddModuleScore seed: 1
 
 --- sessionInfo() ---
