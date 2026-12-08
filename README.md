@@ -29,25 +29,44 @@ This repository contains analysis code and figures presented in the the study:
 
 ---
 
-## RNA-seq and single-cell figures: panel, script and files
+## Panels, scripts and files
 
-Figure numbers follow the second revision of the manuscript. Each script runs from the
-repository root (`Rscript scripts/<name>.R`) and writes to `results/`.
+Figure numbers follow the manuscript. Result files in `results/` are named by the panel
+they belong to.
+
+### Imaging and drug screens
 
 | Panel | Script | Files in `results/` |
 |---|---|---|
-| Fig. 4A | `scripts/rnaseq-figures.R` | `Fig4A_heatmap_top_bottom_32genes.*`, `Fig4A_heatmap_top_bottom_32genes_DESeq2_stats.csv` |
-| Fig. 4B | `scripts/rnaseq-figures.R` | `Fig4B_PROGENy_IR-effect-DMSO.*` |
-| Fig. 4C | `scripts/rnaseq-figures.R` | `Fig4C_PROGENy_FlunarizineEffect-on-IR.*` |
-| Fig. 4D | `scripts/rnaseq-pathway-figures.R` | `Fig4D_PROGENy_TGFB_per_sample.*`, `Fig4D_PROGENy_TGFB_stats.csv` |
-| Fig. 4F | `scripts/external-data-figures.R` | `Fig4F_InVivo_TGFB_per_sample.*`, `Fig4F_InVivo_TGFB_stats.csv` |
-| Supp. Fig. 19A | `scripts/rnaseq-figures.R` | `SuppFig19A_PCA.pdf`, `SuppFig19A_PCA_data.csv` |
-| Supp. Fig. 19B | `scripts/rnaseq-figures.R` | `SuppFig19B_heatmap_GOBP_POSITIVE_REGULATION_OF_CALCIUM_MEDIATED_SIGNALING.*` |
-| Supp. Fig. 19C | `scripts/rnaseq-figures.R` | `SuppFig19C_heatmap_GOBP_CALMODULIN_DEPENDENT_KINASE_SIGNALING_PATHWAY.*` |
-| Supp. Fig. 20A | `scripts/rnaseq-pathway-figures.R` | `SuppFig20A_TGFB_pathway_heatmap.*`, `SuppFig20A_TGFB_pathway_heatmap_zscores.csv` |
-| Supp. Fig. 20B | `scripts/rnaseq-pathway-figures.R` | `SuppFig20B_GSEA_Hallmark_dotplot.*`, `SuppFig20B_GSEA_Hallmark_all.csv` |
-| Supp. Fig. 20C | `scripts/rnaseq-pathway-figures.R` | `SuppFig20C_GSEA_GOBP_top20_barplot.*`, `SuppFig20C_GSEA_GOBP_top20.csv`, `SuppFig20C_GSEA_GOBP_all.csv` |
-| Supp. Fig. 21A-C | `scripts/rnaseq-pathway-figures.R` | `SuppFig21A-C_TGFB_ligands.*`, `SuppFig21A-C_TGFB_ligands_expression.csv`, `SuppFig21A-C_TGFB_ligands_stats.csv` |
+| Fig. 1f | `scripts/Morphological_Analysis_Fig1.R` | `Fig1f_PCA_3Gy_hAstro_iPSC.pdf` |
+| Fig. 2b, 2e | `scripts/DrugScreen_DistanceScore_4_libraries.R` | `Fig2b_DistanceScore_All_Libraries.pdf`, `Fig2e_DistanceScore_Confirmation_Screening.pdf` |
+| Fig. 2c | `scripts/DrugScreen_Pie_Charts_SCR1-3.R` | `Fig2c_SCR*_PieChart*.pdf` |
+| Fig. 2f | `scripts/DrugScreen_ConfScreen_Hit_List.R` | `Fig2f_SCR4_PieChart_*.pdf` |
+| Supp. Fig. 5b-g | `scripts/DrugScreen_PCAs.R` | `SuppFig5b-c_PCA_SCR1_*.pdf`, `SuppFig5d-e_PCA_SCR2_*.pdf`, `SuppFig5f-g_PCA_SCR3_*.pdf` |
+| Supp. Fig. 9a-d | `scripts/DrugScreen_PCAs.R` | `SuppFig9a-d_PCA_SCR4_*.pdf` |
+| Supp. Fig. 9e | `scripts/DrugScreen_ConfScreen_Hit_List.R` | `SuppFig9e_SCR4_hist_DS_AllBatches_noJ.pdf` |
+| Supp. Data Files 3-5 | `scripts/DrugScreen_DistanceScore_4_libraries.R` | `SuppData3_SCR1_PKE_Library.csv`, `SuppData4_SCR2_AntiCancer_Drug_Library.csv`, `SuppData5_SCR3_FDA_Approved_Compounds_Library.csv` |
+| Supp. Data File 6 | `scripts/DrugScreen_ConfScreen_Hit_List.R` | `SuppData6_SCR4_Confirmation_screening.csv` |
+
+### RNA-seq and single-cell RNA-seq
+
+Each of these scripts runs from the repository root (`Rscript scripts/<name>.R`) and
+writes to `results/`.
+
+| Panel | Script | Files in `results/` |
+|---|---|---|
+| Fig. 5a | `scripts/rnaseq-figures.R` | `Fig5a_heatmap_top_bottom_32genes.*`, `Fig5a_heatmap_top_bottom_32genes_DESeq2_stats.csv` |
+| Fig. 5b | `scripts/rnaseq-figures.R` | `Fig5b_PROGENy_IR-effect-DMSO.*` |
+| Fig. 5c | `scripts/rnaseq-figures.R` | `Fig5c_PROGENy_FlunarizineEffect-on-IR.*` |
+| Fig. 5d | `scripts/rnaseq-pathway-figures.R` | `Fig5d_PROGENy_TGFB_per_sample.*`, `Fig5d_PROGENy_TGFB_stats.csv` |
+| Fig. 6b | `scripts/external-data-figures.R` | `Fig6b_InVivo_TGFB_per_sample.*`, `Fig6b_InVivo_TGFB_stats.csv` |
+| Supp. Fig. 19a | `scripts/rnaseq-figures.R` | `SuppFig19a_PCA.pdf`, `SuppFig19a_PCA_data.csv` |
+| Supp. Fig. 19b | `scripts/rnaseq-figures.R` | `SuppFig19b_heatmap_GOBP_POSITIVE_REGULATION_OF_CALCIUM_MEDIATED_SIGNALING.*` |
+| Supp. Fig. 19c | `scripts/rnaseq-figures.R` | `SuppFig19c_heatmap_GOBP_CALMODULIN_DEPENDENT_KINASE_SIGNALING_PATHWAY.*` |
+| Supp. Fig. 20a | `scripts/rnaseq-pathway-figures.R` | `SuppFig20a_TGFB_pathway_heatmap.*`, `SuppFig20a_TGFB_pathway_heatmap_zscores.csv` |
+| Supp. Fig. 20b | `scripts/rnaseq-pathway-figures.R` | `SuppFig20b_GSEA_Hallmark_dotplot.*`, `SuppFig20b_GSEA_Hallmark_all.csv` |
+| Supp. Fig. 20c | `scripts/rnaseq-pathway-figures.R` | `SuppFig20c_GSEA_GOBP_top20_barplot.*`, `SuppFig20c_GSEA_GOBP_top20.csv`, `SuppFig20c_GSEA_GOBP_all.csv` |
+| Supp. Fig. 21a-c | `scripts/rnaseq-pathway-figures.R` | `SuppFig21a-c_TGFB_ligands.*`, `SuppFig21a-c_TGFB_ligands_expression.csv`, `SuppFig21a-c_TGFB_ligands_stats.csv` |
 
 Supporting files without a figure number:
 
@@ -59,13 +78,13 @@ Supporting files without a figure number:
 
 Data:
 
-- Bulk RNA-seq (Fig. 4A-D, Supp. Fig. 19-21): processed objects in `data/rnaseq/`; raw data
+- Bulk RNA-seq (Fig. 5a-D, Supp. Fig. 19-21): processed objects in `data/rnaseq/`; raw data
   at ArrayExpress, E-MTAB-15215. See `data/rnaseq/README.md`.
-- Mouse single-cell RNA-seq (Fig. 4F): downloaded from Zenodo,
+- Mouse single-cell RNA-seq (Fig. 6b): downloaded from Zenodo,
   https://doi.org/10.5281/zenodo.21607378. See `data/external/README.md`.
 
-The state of the repository at the second revision, before files were renamed by figure
-number, is tagged `v2.0.2`.
+Release `v2.0.2` holds the repository before the result files were named by the current
+figure numbers.
 
 ---
 

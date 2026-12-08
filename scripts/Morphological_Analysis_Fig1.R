@@ -1,7 +1,7 @@
 # ================================================================
 # Title: Morphological_Analysis_Fig1
 # Description: Pipeline to make morphological analysis on astrocytes used in Fig1.
-# The code provided here stands as an example and is the one used to make Fig 1F
+# The code provided here stands as an example and is the one used to make Fig. 1f
 # ================================================================
 
 # ---- Load libraries ----
@@ -56,7 +56,7 @@ Plot_PCA_IR <- fviz_pca_ind(PCA_IR,  geom.ind = "point", label="none",
                                  col.ind = AggData_IF76_IR$Sample_names, mean.point=FALSE,
                                  palette= IR_pal_ordered,
                                  legend.title="Treatment")
-ggsave(file="Fig1F_PCA_3Gy_hAstro_iPSC.pdf", Plot_PCA_IR, path = "./results/", width = 6, height=4)
+ggsave(file="Fig1f_PCA_3Gy_hAstro_iPSC.pdf", Plot_PCA_IR, path = "./results/", width = 6, height=4)
 
 
 

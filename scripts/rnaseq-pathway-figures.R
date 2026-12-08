@@ -4,15 +4,14 @@
 # Description:
 #   Pathway-level analyses of this project's own RNA-seq,
 #   complementing the PROGENy analysis in scripts/rnaseq-figures.R
-#   (Fig. 4B and 4C).
+#   (Fig. 5b and 5c).
 #
-#   Figures produced, named by their number in the manuscript
-#   (revision 2 numbering):
-#     Fig. 4D                 PROGENy TGF-beta activity per sample, by condition
-#     Supplementary Fig. 20A  Heatmap of PROGENy TGF-beta pathway genes
-#     Supplementary Fig. 20B  GSEA Hallmark dotplot, Flunarizine effect on IR background
-#     Supplementary Fig. 20C  GSEA GO:BP top-20 barplot, Flunarizine effect on IR background
-#     Supplementary Fig. 21A-C TGF-beta ligands TGFB1/2/3 expression
+#   Figures produced, named by their number in the manuscript:
+#     Fig. 5d                 PROGENy TGF-beta activity per sample, by condition
+#     Supplementary Fig. 20a  Heatmap of PROGENy TGF-beta pathway genes
+#     Supplementary Fig. 20b  GSEA Hallmark dotplot, Flunarizine effect on IR background
+#     Supplementary Fig. 20c  GSEA GO:BP top-20 barplot, Flunarizine effect on IR background
+#     Supplementary Fig. 21a-c TGF-beta ligands TGFB1/2/3 expression
 #   Supporting files (results/): PROGENy_network_full.csv,
 #   PROGENy_TGFB_signature.csv
 #
@@ -159,7 +158,7 @@ message("\nPROGENy TGF-beta signature: ", nrow(tgfb_pathway), " genes (",
 message("Genes carried into the heatmap: ", length(genes_of_interest))
 
 # ---- Per-sample PROGENy activity ------------------------------
-# run_mlm on z-scored VST, matching the method used for Fig. 4B
+# run_mlm on z-scored VST, matching the method used for Fig. 5b
 # and 4C in scripts/rnaseq-figures.R (which applies it to the
 # contrast statistic rather than per sample).
 vst_mat <- assay(vst(dds))
@@ -178,7 +177,7 @@ progeny_sample <- run_mlm(
   mutate(Condition = factor(as.character(Condition), levels = COND_LEVELS)) %>%
   arrange(Condition, Rep)
 
-write.csv(progeny_sample, fig_path("Fig4D", "PROGENy_TGFB_per_sample.csv"), row.names = FALSE)
+write.csv(progeny_sample, fig_path("Fig5d", "PROGENy_TGFB_per_sample.csv"), row.names = FALSE)
 
 # ---- Paired tests on per-sample scores ------------------------
 # Blocked on replicate, matching the DESeq2 design.
@@ -203,7 +202,7 @@ progeny_stats <- map_dfr(CONTRASTS, ~ paired_t(progeny_sample, .x[1], .x[2])) %>
     test  = "Two-sided paired t-test on per-sample PROGENy score, paired by replicate, BH-adjusted across the three comparisons"
   )
 
-write.csv(progeny_stats, fig_path("Fig4D", "PROGENy_TGFB_stats.csv"), row.names = FALSE)
+write.csv(progeny_stats, fig_path("Fig5d", "PROGENy_TGFB_stats.csv"), row.names = FALSE)
 print(progeny_stats)
 
 signif_label <- function(p) {
@@ -211,7 +210,7 @@ signif_label <- function(p) {
                    labels = c("****", "***", "**", "*", "ns")))
 }
 
-# ---- Fig. 4D: per-sample PROGENy TGF-beta activity ------------
+# ---- Fig. 5d: per-sample PROGENy TGF-beta activity ------------
 y_rng  <- range(progeny_sample$PROGENy_TGFB_score, na.rm = TRUE)
 y_step <- diff(y_rng) * 0.12
 
@@ -237,9 +236,9 @@ p_progeny <- ggplot(progeny_sample, aes(Condition, PROGENy_TGFB_score, fill = Co
         plot.title = element_text(face = "bold"),
         axis.text.x = element_text(angle = 30, hjust = 1))
 
-save_fig(p_progeny, fig_path("Fig4D", "PROGENy_TGFB_per_sample"), width = 6.5, height = 5.5)
+save_fig(p_progeny, fig_path("Fig5d", "PROGENy_TGFB_per_sample"), width = 6.5, height = 5.5)
 
-# ---- Supplementary Fig. 21A-C: TGF-beta ligands ---------------
+# ---- Supplementary Fig. 21a-c: TGF-beta ligands ---------------
 # Significance comes from DESeq2, not from a test recomputed on the
 # plotted VST values.
 ligand_stats <- bind_rows(
@@ -252,7 +251,7 @@ ligand_stats <- bind_rows(
 ) %>%
   mutate(test = "DESeq2 Wald test, design ~ Rep + Condition, BH-adjusted genome-wide")
 
-write.csv(ligand_stats, fig_path("SuppFig21A-C", "TGFB_ligands_stats.csv"), row.names = FALSE)
+write.csv(ligand_stats, fig_path("SuppFig21a-c", "TGFB_ligands_stats.csv"), row.names = FALSE)
 print(ligand_stats)
 
 ligand_expr <- as.data.frame(t(vst_mat[fdata$ensembl_gene_id[match(tgfb_ligands, fdata$Symbol)], ])) %>%
@@ -262,7 +261,7 @@ ligand_expr <- as.data.frame(t(vst_mat[fdata$ensembl_gene_id[match(tgfb_ligands,
   pivot_longer(all_of(tgfb_ligands), names_to = "Symbol", values_to = "vst") %>%
   mutate(Condition = factor(as.character(Condition), levels = COND_LEVELS))
 
-write.csv(ligand_expr, fig_path("SuppFig21A-C", "TGFB_ligands_expression.csv"), row.names = FALSE)
+write.csv(ligand_expr, fig_path("SuppFig21a-c", "TGFB_ligands_expression.csv"), row.names = FALSE)
 
 ligand_annot <- ligand_stats %>%
   group_by(Symbol) %>%
@@ -294,9 +293,9 @@ p_ligands <- ggplot(ligand_expr, aes(Condition, vst, fill = Condition)) +
         strip.text = element_text(face = "bold"),
         axis.text.x = element_text(angle = 30, hjust = 1))
 
-save_fig(p_ligands, fig_path("SuppFig21A-C", "TGFB_ligands"), width = 11, height = 4.8)
+save_fig(p_ligands, fig_path("SuppFig21a-c", "TGFB_ligands"), width = 11, height = 4.8)
 
-# ---- Supplementary Fig. 20A: TGF-beta pathway heatmap ---------
+# ---- Supplementary Fig. 20a: TGF-beta pathway heatmap ---------
 mat <- vst_mat[genes_of_interest, ]
 rownames(mat) <- fdata$Symbol[match(genes_of_interest, fdata$ensembl_gene_id)]
 mat_z <- t(scale(t(mat)))
@@ -309,7 +308,7 @@ row_ord <- res_ir %>%
 mat_z <- mat_z[row_ord[row_ord %in% rownames(mat_z)], ]
 
 write.csv(as.data.frame(mat_z) %>% rownames_to_column("Symbol"),
-          fig_path("SuppFig20A", "TGFB_pathway_heatmap_zscores.csv"), row.names = FALSE)
+          fig_path("SuppFig20a", "TGFB_pathway_heatmap_zscores.csv"), row.names = FALSE)
 
 col_annot <- HeatmapAnnotation(
   Treatment   = cdata$Treatment,
@@ -330,8 +329,8 @@ ht <- Heatmap(
   column_names_gp = gpar(fontsize = 8)
 )
 
-pdf(fig_path("SuppFig20A", "TGFB_pathway_heatmap.pdf"), width = 9, height = 13); draw(ht); dev.off()
-png(fig_path("SuppFig20A", "TGFB_pathway_heatmap.png"), width = 9, height = 13, units = "in", res = 300)
+pdf(fig_path("SuppFig20a", "TGFB_pathway_heatmap.pdf"), width = 9, height = 13); draw(ht); dev.off()
+png(fig_path("SuppFig20a", "TGFB_pathway_heatmap.png"), width = 9, height = 13, units = "in", res = 300)
 draw(ht); dev.off()
 
 # ---- GSEA -----------------------------------------------------
@@ -365,12 +364,12 @@ run_gsea <- function(sets) {
 
 message("\nRunning GSEA (Hallmark) ...")
 gsea_h <- run_gsea(split(x = fetch_msigdb("H")$gene_symbol, f = fetch_msigdb("H")$gs_name))
-write.csv(gsea_h, fig_path("SuppFig20B", "GSEA_Hallmark_all.csv"), row.names = FALSE)
+write.csv(gsea_h, fig_path("SuppFig20b", "GSEA_Hallmark_all.csv"), row.names = FALSE)
 
 message("Running GSEA (GO:BP) ...")
 gobp <- fetch_msigdb("C5", "GO:BP")
 gsea_gobp <- run_gsea(split(x = gobp$gene_symbol, f = gobp$gs_name))
-write.csv(gsea_gobp, fig_path("SuppFig20C", "GSEA_GOBP_all.csv"), row.names = FALSE)
+write.csv(gsea_gobp, fig_path("SuppFig20c", "GSEA_GOBP_all.csv"), row.names = FALSE)
 
 message("Significant (padj<0.05): Hallmark ", sum(gsea_h$padj < 0.05),
         ", GO:BP ", sum(gsea_gobp$padj < 0.05))
@@ -390,7 +389,7 @@ pretty_pathway <- function(x, prefix) {
   s
 }
 
-# ---- Supplementary Fig. 20B: Hallmark dotplot -----------------
+# ---- Supplementary Fig. 20b: Hallmark dotplot -----------------
 # All Hallmark pathways significant at FDR 5%.
 dot_h <- gsea_h %>%
   filter(padj < 0.05) %>%
@@ -412,9 +411,9 @@ p_dot <- ggplot(dot_h, aes(NES, reorder(pathway_label, NES))) +
   theme(plot.title = element_text(face = "bold"),
         axis.text.y = element_text(size = 8))
 
-save_fig(p_dot, fig_path("SuppFig20B", "GSEA_Hallmark_dotplot"), width = 8.5, height = 9)
+save_fig(p_dot, fig_path("SuppFig20b", "GSEA_Hallmark_dotplot"), width = 8.5, height = 9)
 
-# ---- Supplementary Fig. 20C: GO:BP top-20 barplot -------------
+# ---- Supplementary Fig. 20c: GO:BP top-20 barplot -------------
 # Significant at FDR 5%, then the 20 largest |NES| in either
 # direction, drawn in signed NES order.
 bar_gobp <- gsea_gobp %>%
@@ -422,7 +421,7 @@ bar_gobp <- gsea_gobp %>%
   slice_max(abs(NES), n = 20) %>%
   mutate(pathway_label = pretty_pathway(pathway, "^GOBP_"))
 
-write.csv(bar_gobp, fig_path("SuppFig20C", "GSEA_GOBP_top20.csv"), row.names = FALSE)
+write.csv(bar_gobp, fig_path("SuppFig20c", "GSEA_GOBP_top20.csv"), row.names = FALSE)
 
 p_bar <- ggplot(bar_gobp, aes(NES, reorder(pathway_label, NES), fill = NES)) +
   geom_col() +
@@ -438,7 +437,7 @@ p_bar <- ggplot(bar_gobp, aes(NES, reorder(pathway_label, NES), fill = NES)) +
         axis.text.y = element_text(size = 8),
         legend.position = "none")
 
-save_fig(p_bar, fig_path("SuppFig20C", "GSEA_GOBP_top20_barplot"), width = 9, height = 8)
+save_fig(p_bar, fig_path("SuppFig20c", "GSEA_GOBP_top20_barplot"), width = 9, height = 8)
 
 # ---- Session info ---------------------------------------------
 writeLines(

@@ -9,8 +9,8 @@
 #   project's own RNA-seq are used as input, so the two lines of
 #   evidence remain independent.
 #
-#   Figure produced (revision-2 manuscript numbering):
-#     Fig. 4F  Hallmark TGF-beta score in reactive astrocytes
+#   Figure produced (manuscript numbering):
+#     Fig. 6b  Hallmark TGF-beta score in reactive astrocytes
 #              (Astrocyte R) across Healthy / Primary / Recurrent,
 #              on per-sample medians, not per-cell.
 #
@@ -35,7 +35,7 @@
 #     (b) or point the FLEX_SEURAT_RDS environment variable at it.
 #
 # Usage:  Rscript scripts/external-data-figures.R
-# Outputs: results/Fig4F_InVivo_TGFB_*  (the panel, its data and statistics)
+# Outputs: results/Fig6b_InVivo_TGFB_*  (the panel, its data and statistics)
 #          results/InVivo_TGFB_*        (supporting tables)
 # ================================================================
 
@@ -87,7 +87,7 @@ dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 # Files that belong to a manuscript panel carry its figure number;
 # supporting tables do not.
 out_path <- function(...) file.path(out_dir, paste0("InVivo_TGFB_", ...))
-fig_path <- function(...) file.path(out_dir, paste0("Fig4F_InVivo_TGFB_", ...))
+fig_path <- function(...) file.path(out_dir, paste0("Fig6b_InVivo_TGFB_", ...))
 
 # Save every figure as vector PDF (for the manuscript) and 300 dpi
 # PNG (for slides and quick review) from the same plot object.
@@ -248,7 +248,7 @@ stats1 <- data.frame(
 )
 write.csv(stats1, out_path("stats_AstroR_vs_TENT.csv"), row.names = FALSE)
 
-# ---- Fig. 4F stats: Astrocyte R across disease stage ----------
+# ---- Fig. 6b stats: Astrocyte R across disease stage ----------
 pairwise_stage <- pairwise.wilcox.test(
   x = sample_scores_acr$tgfb_score_median,
   g = sample_scores_acr$sample_type,
@@ -281,7 +281,7 @@ pw_df <- as.data.frame(as.table(pairwise_stage$p.value)) %>%
 
 write.csv(pw_df, fig_path("stats.csv"), row.names = FALSE)
 
-# ---- Fig. 4F: Astrocyte R across stages -----------------------
+# ---- Fig. 6b: Astrocyte R across stages -----------------------
 # Annotate with the BH-adjusted p values computed above. Letting
 # ggpubr's stat_compare_means() draw the brackets instead would
 # silently recompute UNCORRECTED p values, so the stars on the

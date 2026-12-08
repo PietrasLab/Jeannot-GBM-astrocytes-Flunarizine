@@ -1,7 +1,7 @@
 # ================================================================
 # Title: DrugScreen_Hit_List
 # Description: Code to produce the final hit lists and the pie chart to visualize their distribution
-# (Fig. 2F, Supp. Fig. 5B, Supp. table 6)
+# (Fig. 2f, Supp. Fig. 9e, Supp. Data File 6)
 # ================================================================
 
 # ---- Load libraries ----
@@ -157,7 +157,7 @@ All_batches <- All_batches %>% filter(NA_Count<2) %>% select(-NA_Count)
 
 # ---- Save distance score list without AstroJ ---- 
 All_batches  %>% arrange(Mean_DistanceScore_AllB_no_J) %>%
-  write.csv(file = "./results/SuppTable6_SCR4_Confirmation_screening.csv")
+  write.csv(file = "./results/SuppData6_SCR4_Confirmation_screening.csv")
 
 # ---- Plot histogram of mean Distance Score for all batches ---- 
 hist_DS_AllBatches <- All_batches %>% ggplot(aes(x=Mean_DistanceScore_AllB_no_J)) + 
@@ -174,7 +174,7 @@ hist_DS_AllBatches <- All_batches %>% ggplot(aes(x=Mean_DistanceScore_AllB_no_J)
     legend.background = element_rect(fill = "transparent"), # get rid of legend bg
     legend.box.background = element_rect(fill = "transparent") # get rid of legend panel bg
   )
-ggsave(file="Supp5B_SCR4_hist_DS_AllBatches_noJ.pdf", hist_DS_AllBatches, path = "./results/", width = 4, height=3)
+ggsave(file="SuppFig9e_SCR4_hist_DS_AllBatches_noJ.pdf", hist_DS_AllBatches, path = "./results/", width = 4, height=3)
 
 # ---- Create a new table with compounds appearing only once for those that are hits with different concentrations ---- 
 Hit_List_individual_compounds <- All_batches %>% filter(Mean_DistanceScore_AllB_no_J <0.7) %>% ddply("Compound", nrow)
@@ -323,7 +323,7 @@ Lib_origin_PieChart<- Hit_list_lib_origin %>%
   geom_text(aes(y = lab.ypos, label = V1), size=4, color = "black")+
   theme_void()+
   ggtitle("Library of origin")
-ggsave(file="Fig2F_SCR4_PieChart_library_origin.pdf", Lib_origin_PieChart, path = "./results/", height = 4, width = 4)
+ggsave(file="Fig2f_SCR4_PieChart_library_origin.pdf", Lib_origin_PieChart, path = "./results/", height = 4, width = 4)
 rm(Hit_list_lib_origin, Lib_origin_PieChart)
 
 # ---- Pie chart tested in human (all hits) ---- 
@@ -341,7 +341,7 @@ tested_human_PieChart<- Hit_list_tested_human %>%
   geom_text(aes(y = lab.ypos, label = V1), size=4, color = "black")+
   theme_void()+
   ggtitle("Tested in human")
-ggsave(file="Fig2F_SCR4_PieChart_tested_human.pdf", tested_human_PieChart, path = "./results/", height = 4, width = 4)
+ggsave(file="Fig2f_SCR4_PieChart_tested_human.pdf", tested_human_PieChart, path = "./results/", height = 4, width = 4)
 rm(Hit_list_tested_human, tested_human_PieChart)
 
 # ---- Pie chart compounds target (all hits) ---- 
@@ -360,7 +360,7 @@ Targets_PieChart <- Hit_list_target %>%
   geom_text(aes(y = lab.ypos, label = V1), size=4, color = "black")+
   theme_void()+
   ggtitle("Targets")
-ggsave(file="Fig2F_SCR4_PieChart_Targets.pdf", Targets_PieChart, path = "./results/", height = 4, width = 4)
+ggsave(file="Fig2f_SCR4_PieChart_Targets.pdf", Targets_PieChart, path = "./results/", height = 4, width = 4)
 rm(Hit_List_individual_compounds_targets, Hit_list_target, Targets_PieChart)
 
 # ---- Pie chart status of compounds (only hits tested in human) ---- 
@@ -379,7 +379,7 @@ status_PieChart<- Hit_list_status %>%
   geom_text(aes(y = lab.ypos, label = V1), size=4, color = "black")+
   theme_void()+
   ggtitle("Status of compound")
-ggsave(file="Fig2F_SCR4_PieChart_status.pdf", status_PieChart, path = "./results/", height = 4, width = 4)
+ggsave(file="Fig2f_SCR4_PieChart_status.pdf", status_PieChart, path = "./results/", height = 4, width = 4)
 rm(Hit_list_status, status_PieChart)
 
 # ---- Pie chart status of therapeutic class (only hits tested in human) ---- 
@@ -411,7 +411,7 @@ Ther_group_PieChart <- Hit_list_ther_group %>%
   geom_text(aes(y = lab.ypos, label = V1), size=4, color = "black")+
   theme_void()+
   ggtitle("Therapeutic class")
-ggsave(file="Fig2F_SCR4_PieChart_therapeutic_group.pdf", Ther_group_PieChart, path = "./results/", height = 4, width = 4)
+ggsave(file="Fig2f_SCR4_PieChart_therapeutic_group.pdf", Ther_group_PieChart, path = "./results/", height = 4, width = 4)
 rm(Hit_list_ther_group, Ther_group_PieChart)
 
 # ---- Pie chart expected to cross BBB (only hits tested in human) ---- 
@@ -429,5 +429,5 @@ BBB_PieChart<- Hit_list_BBB %>%
   geom_text(aes(y = lab.ypos, label = V1), size=4, color = "black")+
   theme_void()+
   ggtitle("Expected to cross BBB")
-ggsave(file="Fig2F_SCR4_PieChart_BBB.pdf", BBB_PieChart, path = "./results/", height = 4, width = 4)
+ggsave(file="Fig2f_SCR4_PieChart_BBB.pdf", BBB_PieChart, path = "./results/", height = 4, width = 4)
 rm(Hit_list_status, status_PieChart)

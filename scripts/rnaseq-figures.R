@@ -6,27 +6,27 @@
 #   Bulk RNA-seq of primary human astrocytes, 16 samples:
 #   nonIR/IR x DMSO/Flunarizine, four replicates (r1-r4) each.
 #
-#   Figures produced (revision-2 manuscript numbering):
-#     Fig. 4A         Heatmap, top/bottom 32 genes, IR + Flunarizine
+#   Figures produced (manuscript numbering):
+#     Fig. 5a         Heatmap, top/bottom 32 genes, IR + Flunarizine
 #                     vs IR + DMSO
-#     Fig. 4B         PROGENy pathway activity, IR + DMSO vs
+#     Fig. 5b         PROGENy pathway activity, IR + DMSO vs
 #                     nonIR + DMSO
-#     Fig. 4C         PROGENy pathway activity, IR + Flunarizine vs
+#     Fig. 5c         PROGENy pathway activity, IR + Flunarizine vs
 #                     IR + DMSO
-#     Supp. Fig. 19A  PCA
-#     Supp. Fig. 19B  GO "positive regulation of calcium-mediated
+#     Supp. Fig. 19a  PCA
+#     Supp. Fig. 19b  GO "positive regulation of calcium-mediated
 #                     signaling" heatmap
-#     Supp. Fig. 19C  GO "calmodulin-dependent kinase signaling
+#     Supp. Fig. 19c  GO "calmodulin-dependent kinase signaling
 #                     pathway" heatmap
 #
-#   Fig. 4D and Supp. Figs 20-21 come from
+#   Fig. 5d and Supp. Figs 20-21 come from
 #   scripts/rnaseq-pathway-figures.R, which reads the filtered
 #   DESeq2 object built here.
 #
 # Usage:  Rscript scripts/rnaseq-figures.R
 # Inputs: data/rnaseq/  (see data/rnaseq/README.md)
-# Outputs: results/Fig4A_*, Fig4B_*, Fig4C_*, SuppFig19A_*,
-#          SuppFig19B_*, SuppFig19C_*
+# Outputs: results/Fig5a_*, Fig5b_*, Fig5c_*, SuppFig19a_*,
+#          SuppFig19b_*, SuppFig19c_*
 # ================================================================
 
 # ---- Load libraries ----
@@ -112,7 +112,7 @@ build_filtered_dds <- function() {
 if (!file.exists(deseq.filtered.file)) build_filtered_dds()
 
 
-# ---- PCA plot: Supp. Fig. 19A ---------------------------------
+# ---- PCA plot: Supp. Fig. 19a ---------------------------------
 # The stored object carries size factors estimated before the gene
 # filtering. For the PCA and the signature heatmaps they are
 # re-estimated on the filtered genes before the VST. The differential
@@ -130,19 +130,19 @@ p <- ggplot(pcaData, aes(PC1, PC2, color = Treatment, shape = Irradiation)) +
     ylab(paste0("PC2: ", percentVar[2], "% variance")) +
     coord_fixed()
 
-pdf(fig_path("SuppFig19A", "PCA.pdf"))
+pdf(fig_path("SuppFig19a", "PCA.pdf"))
 print(p)
 dev.off()
-write.csv(pcaData, fig_path("SuppFig19A", "PCA_data.csv"), row.names = FALSE)
+write.csv(pcaData, fig_path("SuppFig19a", "PCA_data.csv"), row.names = FALSE)
 
 
-# ---- GO signature heatmaps: Supp. Fig. 19B and 19C ------------
+# ---- GO signature heatmaps: Supp. Fig. 19b and 19c ------------
 # VST values (from the PCA step above), median-centred per gene,
 # rows ordered by variance.
 msig_list_h <- msigdbr(species = "Homo sapiens")
 gene_sig_names <- c(
-    SuppFig19B = "GOBP_POSITIVE_REGULATION_OF_CALCIUM_MEDIATED_SIGNALING",
-    SuppFig19C = "GOBP_CALMODULIN_DEPENDENT_KINASE_SIGNALING_PATHWAY"
+    SuppFig19b = "GOBP_POSITIVE_REGULATION_OF_CALCIUM_MEDIATED_SIGNALING",
+    SuppFig19c = "GOBP_CALMODULIN_DEPENDENT_KINASE_SIGNALING_PATHWAY"
 )
 
 for (fig.x in names(gene_sig_names)) {
@@ -237,18 +237,18 @@ plot_acts <- function(contrast_acts) {
 }
 
 
-# ---- Fig. 4C: IR + Flunarizine vs IR + DMSO (n = 8) -----------
+# ---- Fig. 5c: IR + Flunarizine vs IR + DMSO (n = 8) -----------
 fln <- run_contrast("IR_Flunarizine", "IR_DMSO")
 
-write.csv(fln$acts, fig_path("Fig4C", "PROGENy_FlunarizineEffect-on-IR.csv"), row.names = FALSE)
+write.csv(fln$acts, fig_path("Fig5c", "PROGENy_FlunarizineEffect-on-IR.csv"), row.names = FALSE)
 
-pdf(fig_path("Fig4C", "PROGENy_FlunarizineEffect-on-IR.pdf"), width = 11, height = 12)
+pdf(fig_path("Fig5c", "PROGENy_FlunarizineEffect-on-IR.pdf"), width = 11, height = 12)
 print(plot_acts(fln$acts))
 dev.off()
 
 
-# ---- Fig. 4A: heatmap of rlog values, top/bottom 32 genes -----
-# Same contrast as Fig. 4C. Genes ranked by the DESeq2 Wald statistic.
+# ---- Fig. 5a: heatmap of rlog values, top/bottom 32 genes -----
+# Same contrast as Fig. 5c. Genes ranked by the DESeq2 Wald statistic.
 ngenes <- 32
 topgenes <- fln$res$ENSG[1:ngenes]
 bottomgenes <- rev(fln$res$ENSG)[1:ngenes]
@@ -265,12 +265,12 @@ heatmap1 <- ComplexHeatmap::Heatmap(
     name = "Expression"
 )
 
-pdf(fig_path("Fig4A", "heatmap_top_bottom_32genes.pdf"), width = 11, height = 18)
+pdf(fig_path("Fig5a", "heatmap_top_bottom_32genes.pdf"), width = 11, height = 18)
 draw(heatmap1)
 dev.off()
 
 write.csv(as.data.frame(mat.rownorm),
-    fig_path("Fig4A", "heatmap_top_bottom_32genes.csv"),
+    fig_path("Fig5a", "heatmap_top_bottom_32genes.csv"),
     row.names = TRUE)
 
 # DESeq2 statistics for the 64 genes shown
@@ -278,15 +278,15 @@ fln$res %>%
     filter(ENSG %in% c(topgenes, bottomgenes)) %>%
     # rowData also has a baseMean (16-sample fit); .x is this contrast's
     select(Symbol, ENSG, baseMean = baseMean.x, log2FoldChange, lfcSE, stat, pvalue, padj) %>%
-    write.csv(fig_path("Fig4A", "heatmap_top_bottom_32genes_DESeq2_stats.csv"), row.names = FALSE)
+    write.csv(fig_path("Fig5a", "heatmap_top_bottom_32genes_DESeq2_stats.csv"), row.names = FALSE)
 
 
-# ---- Fig. 4B: IR + DMSO vs nonIR + DMSO (n = 8) ---------------
+# ---- Fig. 5b: IR + DMSO vs nonIR + DMSO (n = 8) ---------------
 ir <- run_contrast("IR_DMSO", "nonIR_DMSO")
 
-write.csv(ir$acts, fig_path("Fig4B", "PROGENy_IR-effect-DMSO.csv"), row.names = FALSE)
+write.csv(ir$acts, fig_path("Fig5b", "PROGENy_IR-effect-DMSO.csv"), row.names = FALSE)
 
-pdf(fig_path("Fig4B", "PROGENy_IR-effect-DMSO.pdf"), width = 11, height = 12)
+pdf(fig_path("Fig5b", "PROGENy_IR-effect-DMSO.pdf"), width = 11, height = 12)
 print(plot_acts(ir$acts))
 dev.off()
 

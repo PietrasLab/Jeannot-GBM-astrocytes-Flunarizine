@@ -1,7 +1,7 @@
 # ================================================================
 # Title: DrugScreen_DistanceScore_4_libraries
 # Description: Code to produce the plots showing Distance scores for all primary drug screens and the confirmation screen
-# (Fig 2B, 2E, Supp. Tables 3-5)
+# (Fig. 2b, 2e, Supp. Data Files 3-5)
 # ================================================================
 
 # ---- Load libraries ----
@@ -121,9 +121,9 @@ rm(SCR3_AstroD_Pears)
 rm(SCR3_AstroF_Pears)
 
 # ---- Save csv files for SCR1, SCR2, SCR3 ---- 
-SCR1 %>% arrange(Compound) %>% write.csv(file = "./results/SuppTable3_SCR1_PKE_Library.csv")  
-SCR2 %>% arrange(Compound) %>% write.csv(file = "./results/SuppTable4_SCR2_AntiCancer_Drug_Library.csv")  
-SCR3 %>% arrange(Compound) %>% write.csv(file = "./results/SuppTable5_SCR3_FDA_Approved_Compounds_Library.csv")  
+SCR1 %>% arrange(Compound) %>% write.csv(file = "./results/SuppData3_SCR1_PKE_Library.csv")  
+SCR2 %>% arrange(Compound) %>% write.csv(file = "./results/SuppData4_SCR2_AntiCancer_Drug_Library.csv")  
+SCR3 %>% arrange(Compound) %>% write.csv(file = "./results/SuppData5_SCR3_FDA_Approved_Compounds_Library.csv")  
 
 # ---- Join all libraries except SCR4 ---- 
 pre_All_Libraries <- full_join(SCR1, SCR2)
@@ -172,7 +172,7 @@ Boxplot_AllLibraries  <- All_librairies %>% mutate(Category = fct_relevel(Catego
     legend.box.background = element_rect(fill = "transparent") # get rid of legend panel bg
   ) +
   scale_color_manual(values = custom_order_colors)
-ggsave(file="Fig2B_DistanceScore_All_Libraries.pdf", Boxplot_AllLibraries, path = "./results/", bg = "transparent", height = 4, width = 6)
+ggsave(file="Fig2b_DistanceScore_All_Libraries.pdf", Boxplot_AllLibraries, path = "./results/", bg = "transparent", height = 4, width = 6)
 
 # Plot Distance score confirmation screening SCR4
 BoxPlot_SCR4  <- SCR4 %>% mutate(Category = fct_relevel(Category, "IR- DMSO", "IR+ DMSO", "IR+ Compounds")) %>%
@@ -197,7 +197,7 @@ BoxPlot_SCR4  <- SCR4 %>% mutate(Category = fct_relevel(Category, "IR- DMSO", "I
   ) +
   scale_color_manual(values = custom_order_colors_2)
 
-ggsave(file="Fig2E_DistanceScore_Confirmation_Screening.pdf", BoxPlot_SCR4, path = "./results/", bg = "transparent", height = 3, width = 8)
+ggsave(file="Fig2e_DistanceScore_Confirmation_Screening.pdf", BoxPlot_SCR4, path = "./results/", bg = "transparent", height = 3, width = 8)
 
 
 

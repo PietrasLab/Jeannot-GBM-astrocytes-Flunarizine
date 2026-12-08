@@ -1,7 +1,7 @@
 # ================================================================
 # Title: DrugScreen_DistanceScore_4_libraries
 # Description: Code to produce the PCA plots showing for all primary drug screens and the confirmation screen
-# (Fig Supp. 4B-D, Fig. Supp. 5A)
+# (Supp. Fig. 5b-g, Supp. Fig. 9a-d)
 # ================================================================
 
 # ---- Load libraries ----
@@ -68,7 +68,7 @@ SCR1_AstroD_PCA <- SCR1_AstroD_Pears %>% mutate(Category = fct_relevel(Category,
     legend.box.background = element_rect(fill = "transparent") # get rid of legend panel bg
   )+
   scale_color_manual(values = custom_order_colors)
-ggsave(file="SuppFig4B_PCA_SCR1_AstroD.pdf", SCR1_AstroD_PCA, path = "./results/", bg = "transparent", height = 3, width = 5)
+ggsave(file="SuppFig5b-c_PCA_SCR1_AstroD.pdf", SCR1_AstroD_PCA, path = "./results/", bg = "transparent", height = 3, width = 5)
 
 SCR1_AstroF_PCA <- SCR1_AstroF_Pears %>% mutate(Category = fct_relevel(Category, "IR- DMSO", "IR+ DMSO", "IR+ Compounds")) %>%
   ggplot(aes(PCA01, PCA02)) + 
@@ -85,7 +85,7 @@ SCR1_AstroF_PCA <- SCR1_AstroF_Pears %>% mutate(Category = fct_relevel(Category,
     legend.box.background = element_rect(fill = "transparent") # get rid of legend panel bg
   )+
   scale_color_manual(values = custom_order_colors)
-ggsave(file="SuppFig4B_PCA_SCR1_AstroF.pdf", SCR1_AstroF_PCA, path = "./results/", bg = "transparent", height = 3, width = 5)
+ggsave(file="SuppFig5b-c_PCA_SCR1_AstroF.pdf", SCR1_AstroF_PCA, path = "./results/", bg = "transparent", height = 3, width = 5)
 
 SCR2_AstroD_PCA <- SCR2_AstroD_Pears %>% mutate(Category = fct_relevel(Category, "IR- DMSO", "IR+ DMSO", "IR+ Compounds")) %>%
   ggplot(aes(PCA01, PCA02)) + 
@@ -102,7 +102,7 @@ SCR2_AstroD_PCA <- SCR2_AstroD_Pears %>% mutate(Category = fct_relevel(Category,
     legend.box.background = element_rect(fill = "transparent") # get rid of legend panel bg
   )+
   scale_color_manual(values = custom_order_colors)
-ggsave(file="SuppFig4C_PCA_SCR2_AstroD.pdf", SCR2_AstroD_PCA, path = "./results/", bg = "transparent", height = 3, width = 5)
+ggsave(file="SuppFig5d-e_PCA_SCR2_AstroD.pdf", SCR2_AstroD_PCA, path = "./results/", bg = "transparent", height = 3, width = 5)
 
 SCR2_AstroF_PCA <- SCR2_AstroF_Pears %>% mutate(Category = fct_relevel(Category, "IR- DMSO", "IR+ DMSO", "IR+ Compounds")) %>%
   ggplot(aes(PCA01, PCA02)) + 
@@ -119,7 +119,7 @@ SCR2_AstroF_PCA <- SCR2_AstroF_Pears %>% mutate(Category = fct_relevel(Category,
     legend.box.background = element_rect(fill = "transparent") # get rid of legend panel bg
   )+
   scale_color_manual(values = custom_order_colors)
-ggsave(file="SuppFig4C_PCA_SCR2_AstroF.pdf", SCR2_AstroF_PCA, path = "./results/", bg = "transparent", height = 3, width = 5)
+ggsave(file="SuppFig5d-e_PCA_SCR2_AstroF.pdf", SCR2_AstroF_PCA, path = "./results/", bg = "transparent", height = 3, width = 5)
 
 SCR3_AstroD_PCA <- SCR3_AstroD_Pears %>% mutate(Category = fct_relevel(Category, "IR- DMSO", "IR+ DMSO", "IR+ Compounds")) %>%
   ggplot(aes(PCA01, PCA02)) + 
@@ -136,7 +136,7 @@ SCR3_AstroD_PCA <- SCR3_AstroD_Pears %>% mutate(Category = fct_relevel(Category,
     legend.box.background = element_rect(fill = "transparent") # get rid of legend panel bg
   )+
   scale_color_manual(values = custom_order_colors)
-ggsave(file="SuppFig4D_PCA_SCR3_AstroD.pdf", SCR3_AstroD_PCA, path = "./results/", bg = "transparent", height = 3, width = 5)
+ggsave(file="SuppFig5f-g_PCA_SCR3_AstroD.pdf", SCR3_AstroD_PCA, path = "./results/", bg = "transparent", height = 3, width = 5)
 
 SCR3_AstroF_PCA <- SCR3_AstroF_Pears %>% mutate(Category = fct_relevel(Category, "IR- DMSO", "IR+ DMSO", "IR+ Compounds")) %>%
   ggplot(aes(PCA01, PCA02)) + 
@@ -153,7 +153,7 @@ SCR3_AstroF_PCA <- SCR3_AstroF_Pears %>% mutate(Category = fct_relevel(Category,
     legend.box.background = element_rect(fill = "transparent") # get rid of legend panel bg
   )+
   scale_color_manual(values = custom_order_colors)
-ggsave(file="SuppFig4D_PCA_SCR3_AstroF.pdf", SCR3_AstroF_PCA, path = "./results/", bg = "transparent", height = 3, width = 5)
+ggsave(file="SuppFig5f-g_PCA_SCR3_AstroF.pdf", SCR3_AstroF_PCA, path = "./results/", bg = "transparent", height = 3, width = 5)
 
 SCR4_AstroG_PCA <- SCR4_AstroG_Pears %>% mutate(Category = fct_relevel(Category, "IR- DMSO", "IR+ DMSO", "IR+ Compounds")) %>%
   ggplot(aes(PCA01, PCA02)) + 
@@ -170,7 +170,7 @@ SCR4_AstroG_PCA <- SCR4_AstroG_Pears %>% mutate(Category = fct_relevel(Category,
     legend.box.background = element_rect(fill = "transparent") # get rid of legend panel bg
   )+
   scale_color_manual(values = custom_order_colors)
-ggsave(file="SuppFig5A_PCA_SCR4_AstroG.pdf", SCR4_AstroG_PCA, path = "./results/", bg = "transparent", height = 3, width = 5)
+ggsave(file="SuppFig9a-d_PCA_SCR4_AstroG.pdf", SCR4_AstroG_PCA, path = "./results/", bg = "transparent", height = 3, width = 5)
 
 SCR4_AstroH_PCA <- SCR4_AstroH_Pears %>% mutate(Category = fct_relevel(Category, "IR- DMSO", "IR+ DMSO", "IR+ Compounds")) %>%
   ggplot(aes(PCA01, PCA02)) + 
@@ -187,7 +187,7 @@ SCR4_AstroH_PCA <- SCR4_AstroH_Pears %>% mutate(Category = fct_relevel(Category,
     legend.box.background = element_rect(fill = "transparent") # get rid of legend panel bg
   )+
   scale_color_manual(values = custom_order_colors)
-ggsave(file="SuppFig5A_PCA_SCR4_AstroH.pdf", SCR4_AstroH_PCA, path = "./results/", bg = "transparent", height = 3, width = 5)
+ggsave(file="SuppFig9a-d_PCA_SCR4_AstroH.pdf", SCR4_AstroH_PCA, path = "./results/", bg = "transparent", height = 3, width = 5)
 
 SCR4_AstroI_PCA <- SCR4_AstroI_Pears %>% mutate(Category = fct_relevel(Category, "IR- DMSO", "IR+ DMSO", "IR+ Compounds")) %>%
   ggplot(aes(PCA01, PCA02)) + 
@@ -204,7 +204,7 @@ SCR4_AstroI_PCA <- SCR4_AstroI_Pears %>% mutate(Category = fct_relevel(Category,
     legend.box.background = element_rect(fill = "transparent") # get rid of legend panel bg
   )+
   scale_color_manual(values = custom_order_colors)
-ggsave(file="SuppFig5A_PCA_SCR4_AstroI.pdf", SCR4_AstroI_PCA, path = "./results/", bg = "transparent", height = 3, width = 5)
+ggsave(file="SuppFig9a-d_PCA_SCR4_AstroI.pdf", SCR4_AstroI_PCA, path = "./results/", bg = "transparent", height = 3, width = 5)
 
 SCR4_AstroJ_PCA <- SCR4_AstroJ_Pears %>% mutate(Category = fct_relevel(Category, "IR- DMSO", "IR+ DMSO", "IR+ Compounds")) %>%
   ggplot(aes(PCA01, PCA02)) + 
@@ -221,7 +221,7 @@ SCR4_AstroJ_PCA <- SCR4_AstroJ_Pears %>% mutate(Category = fct_relevel(Category,
     legend.box.background = element_rect(fill = "transparent") # get rid of legend panel bg
   )+
   scale_color_manual(values = custom_order_colors)
-ggsave(file="SuppFig5A_PCA_SCR4_AstroJ.pdf", SCR4_AstroJ_PCA, path = "./results/", bg = "transparent", height = 3, width = 5)
+ggsave(file="SuppFig9a-d_PCA_SCR4_AstroJ.pdf", SCR4_AstroJ_PCA, path = "./results/", bg = "transparent", height = 3, width = 5)
 
 
 
