@@ -1,17 +1,15 @@
 # JEANNOT-GBM-ASTROCYTES-FLUNARIZINE
 
-**Repository:** https://github.com/PietrasLab/JEANNOT-GBM-ASTROCYTES-FLUNARIZINE  
+**Repository:** https://github.com/PietrasLab/Jeannot-GBM-astrocytes-Flunarizine  
 **Preprint:** Jeannot P. *et al.* bioRxiv (2025)  
 https://doi.org/10.1101/2025.07.12.664538
 
-<!-- Add Zenodo badge once you mint a DOI:
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.xxxxxxx.svg)](https://doi.org/10.5281/zenodo.xxxxxxx)
--->
+**Archived releases (Zenodo):** https://doi.org/10.5281/zenodo.23497224
 
 ---
 
 ## Overview
-This repository contains analysis code and figures presented in the the study:
+This repository contains analysis code and figures presented in the study:
 
 > Jeannot P., Rosberg R., Lindgren D., Dawson J.C., Pracucci E., Börjesson-Freitag C., Martinez J., Pantazopoulou V., Malmberg M., Smolag K.I., Manou D., Elliott R.J.R., Ceberg C., Berg T.J., Ahlenius H., Carragher N.O., Pietras A. (2025).  
 > *Phenotypic Screening Identifies Flunarizine as an Inhibitor of Radiotherapy-Induced Astrocyte Reactivity with Therapeutic Potential in Glioblastoma.*  
@@ -25,7 +23,7 @@ This repository contains analysis code and figures presented in the the study:
 - `data/` — processed data and metadata  
 - `results/` — figures and figure data of figures in manuscript
 - `scripts/` — analysis scripts to reproduce manuscript figures
-- `LICENSE`, `CITATION.cff`, `README.md`  
+- `LICENCE`, `CITATION.cff`, `README.md`  
 
 ---
 
@@ -78,7 +76,7 @@ Supporting files without a figure number:
 
 Data:
 
-- Bulk RNA-seq (Fig. 5a-D, Supp. Fig. 19-21): processed objects in `data/rnaseq/`; raw data
+- Bulk RNA-seq (Fig. 5a-d, Supp. Fig. 19-21): processed objects in `data/rnaseq/`; raw data
   at ArrayExpress, E-MTAB-15215. See `data/rnaseq/README.md`.
 - Mouse single-cell RNA-seq (Fig. 6b): downloaded from Zenodo,
   https://doi.org/10.5281/zenodo.21607378. See `data/external/README.md`.
@@ -89,4 +87,4 @@ figure numbers.
 ---
 
 This repository is licensed under the GNU General Public License v3.0 (GPLv3).
-See the LICENSE file for details.
+See the LICENCE file for details.
